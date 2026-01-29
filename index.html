@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Captive Portal QA Tool</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Captive Portal QA Tool</h1>
+            <p class="subtitle">Test and diagnose hotspot captive portal behavior</p>
+        </header>
+
+        <div class="dashboard">
+            <!-- Connection Status Panel -->
+            <section class="panel status-panel">
+                <h2>Connection Status</h2>
+                <div class="status-grid">
+                    <div class="status-item" id="internet-status">
+                        <span class="status-icon">●</span>
+                        <span class="status-label">Internet</span>
+                        <span class="status-value">Checking...</span>
+                    </div>
+                    <div class="status-item" id="captive-status">
+                        <span class="status-icon">●</span>
+                        <span class="status-label">Captive Portal</span>
+                        <span class="status-value">Checking...</span>
+                    </div>
+                    <div class="status-item" id="dns-status">
+                        <span class="status-icon">●</span>
+                        <span class="status-label">DNS</span>
+                        <span class="status-value">Checking...</span>
+                    </div>
+                    <div class="status-item" id="https-status">
+                        <span class="status-icon">●</span>
+                        <span class="status-label">HTTPS</span>
+                        <span class="status-value">Checking...</span>
+                    </div>
+                </div>
+                <button class="btn btn-primary" id="refresh-status">Refresh Status</button>
+            </section>
+
+            <!-- Captive Portal Detection Tests -->
+            <section class="panel">
+                <h2>Captive Portal Detection Tests</h2>
+                <p class="panel-description">Test endpoints commonly used to detect captive portals</p>
+                <div class="test-list" id="detection-tests">
+                    <div class="test-item" data-test="apple">
+                        <span class="test-name">Apple (captive.apple.com)</span>
+                        <span class="test-status">—</span>
+                        <span class="test-time">—</span>
+                    </div>
+                    <div class="test-item" data-test="google">
+                        <span class="test-name">Google (connectivitycheck.gstatic.com)</span>
+                        <span class="test-status">—</span>
+                        <span class="test-time">—</span>
+                    </div>
+                    <div class="test-item" data-test="microsoft">
+                        <span class="test-name">Microsoft (msftconnecttest.com)</span>
+                        <span class="test-status">—</span>
+                        <span class="test-time">—</span>
+                    </div>
+                    <div class="test-item" data-test="firefox">
+                        <span class="test-name">Firefox (detectportal.firefox.com)</span>
+                        <span class="test-status">—</span>
+                        <span class="test-time">—</span>
+                    </div>
+                    <div class="test-item" data-test="android">
+                        <span class="test-name">Android (clients3.google.com)</span>
+                        <span class="test-status">—</span>
+                        <span class="test-time">—</span>
+                    </div>
+                </div>
+                <button class="btn btn-secondary" id="run-detection-tests">Run All Tests</button>
+            </section>
+
+            <!-- Custom URL Test -->
+            <section class="panel">
+                <h2>Custom URL Test</h2>
+                <p class="panel-description">Test connectivity to any URL</p>
+                <div class="input-group">
+                    <input type="url" id="custom-url" placeholder="https://example.com" value="https://example.com">
+                    <button class="btn btn-secondary" id="test-custom-url">Test URL</button>
+                </div>
+                <div class="result-box" id="custom-url-result">
+                    <p>Enter a URL and click "Test URL" to check connectivity</p>
+                </div>
+            </section>
+
+            <!-- Portal Simulation -->
+            <section class="panel">
+                <h2>Portal Simulation</h2>
+                <p class="panel-description">Launch mock captive portals to test your implementation</p>
+                <div class="simulation-grid">
+                    <button class="sim-btn" data-portal="basic">
+                        <span class="sim-icon">🔐</span>
+                        <span class="sim-title">Basic Login</span>
+                        <span class="sim-desc">Username/password auth</span>
+                    </button>
+                    <button class="sim-btn" data-portal="terms">
+                        <span class="sim-icon">📋</span>
+                        <span class="sim-title">Terms & Conditions</span>
+                        <span class="sim-desc">Accept terms to continue</span>
+                    </button>
+                    <button class="sim-btn" data-portal="email">
+                        <span class="sim-icon">✉️</span>
+                        <span class="sim-title">Email Capture</span>
+                        <span class="sim-desc">Email registration portal</span>
+                    </button>
+                    <button class="sim-btn" data-portal="social">
+                        <span class="sim-icon">👥</span>
+                        <span class="sim-title">Social Login</span>
+                        <span class="sim-desc">OAuth/social sign-in</span>
+                    </button>
+                    <button class="sim-btn" data-portal="timeout">
+                        <span class="sim-icon">⏱️</span>
+                        <span class="sim-title">Session Timeout</span>
+                        <span class="sim-desc">Test session expiry</span>
+                    </button>
+                    <button class="sim-btn" data-portal="bandwidth">
+                        <span class="sim-icon">📊</span>
+                        <span class="sim-title">Bandwidth Limit</span>
+                        <span class="sim-desc">Usage quota portal</span>
+                    </button>
+                </div>
+            </section>
+
+            <!-- Redirect Testing -->
+            <section class="panel">
+                <h2>Redirect Testing</h2>
+                <p class="panel-description">Test how redirects are handled</p>
+                <div class="redirect-tests">
+                    <div class="redirect-test-item">
+                        <label>Original URL:</label>
+                        <input type="url" id="redirect-original" placeholder="https://example.com" value="https://example.com">
+                    </div>
+                    <div class="redirect-test-item">
+                        <label>Expected Redirect:</label>
+                        <input type="url" id="redirect-expected" placeholder="Portal URL">
+                    </div>
+                    <button class="btn btn-secondary" id="test-redirect">Test Redirect Behavior</button>
+                </div>
+                <div class="result-box" id="redirect-result">
+                    <p>Configure URLs above and click "Test Redirect Behavior"</p>
+                </div>
+            </section>
+
+            <!-- Network Diagnostics -->
+            <section class="panel">
+                <h2>Network Diagnostics</h2>
+                <div class="diagnostics-grid">
+                    <div class="diagnostic-item">
+                        <span class="diagnostic-label">User Agent</span>
+                        <span class="diagnostic-value" id="user-agent">—</span>
+                    </div>
+                    <div class="diagnostic-item">
+                        <span class="diagnostic-label">Online Status</span>
+                        <span class="diagnostic-value" id="online-status">—</span>
+                    </div>
+                    <div class="diagnostic-item">
+                        <span class="diagnostic-label">Connection Type</span>
+                        <span class="diagnostic-value" id="connection-type">—</span>
+                    </div>
+                    <div class="diagnostic-item">
+                        <span class="diagnostic-label">Effective Type</span>
+                        <span class="diagnostic-value" id="effective-type">—</span>
+                    </div>
+                    <div class="diagnostic-item">
+                        <span class="diagnostic-label">Downlink</span>
+                        <span class="diagnostic-value" id="downlink">—</span>
+                    </div>
+                    <div class="diagnostic-item">
+                        <span class="diagnostic-label">RTT</span>
+                        <span class="diagnostic-value" id="rtt">—</span>
+                    </div>
+                </div>
+                <button class="btn btn-secondary" id="refresh-diagnostics">Refresh Diagnostics</button>
+            </section>
+
+            <!-- Test Log -->
+            <section class="panel log-panel">
+                <h2>Test Log</h2>
+                <div class="log-controls">
+                    <button class="btn btn-small" id="clear-log">Clear Log</button>
+                    <button class="btn btn-small" id="export-log">Export Log</button>
+                </div>
+                <div class="log-container" id="test-log">
+                    <div class="log-entry info">Ready to start testing...</div>
+                </div>
+            </section>
+        </div>
+
+        <footer>
+            <p>Captive Portal QA Tool v1.0 | For testing purposes only</p>
+        </footer>
+    </div>
+
+    <!-- Portal Simulation Modal -->
+    <div class="modal" id="portal-modal">
+        <div class="modal-content" id="modal-content">
+            <!-- Portal content will be injected here -->
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
